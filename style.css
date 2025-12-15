@@ -1,0 +1,140 @@
+/* General Body Styles & Animated Background */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fce4ec;
+    color: #333;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    /* overflow: hidden; REMOVIDO para que os corações não sejam cortados */
+}
+
+/* Hearts Container - Ocupa a tela toda */
+#hearts-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* Fica atrás de todo o conteúdo */
+    overflow: hidden; /* Garante que os corações não criem scrollbars */
+}
+
+/* Heart Animation */
+.heart {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23ff80ab"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>') no-repeat;
+    background-size: contain;
+    animation: fall 10s linear infinite;
+    opacity: 0.7;
+    top: -30px; /* Começa um pouco acima da tela */
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+    }
+    100% {
+        transform: translateY(105vh) rotate(360deg); /* Garante que vá até o final da tela */
+        opacity: 0;
+    }
+}
+
+
+/* Content Container */
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85); /* Um pouco mais opaco */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    z-index: 1;
+    max-width: 90%;
+}
+
+h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+    color: #e91e63;
+}
+
+/* Main Image - Aumentando o tamanho */
+.main-image {
+    max-width: 100%;
+    height: auto;
+    max-height: 50vh; /* AUMENTADO de 40vh para 50vh */
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 5px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Buttons Container */
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+/* Button Base Style */
+button {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.2em;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    /* transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); Removido para o movimento do 'não' ser instantâneo */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+    font-weight: 600;
+}
+
+/* Yes Button Style */
+#yes-btn {
+    background: linear-gradient(45deg, #ff80ab, #ff4081);
+    color: white;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Adicionado aqui */
+}
+
+#yes-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0px 8px 15px rgba(255, 64, 129, 0.4);
+}
+
+/* No Button Style */
+#no-btn {
+    background: #f1f1f1;
+    color: #555;
+    position: relative;
+    transition: background-color 0.2s; /* Apenas uma transição suave para o hover */
+}
+
+#no-btn:hover {
+    background: #e0e0e0;
+}
+
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .container {
+        padding: 20px;
+        max-width: 95%;
+    }
+    h1 {
+        font-size: 1.8em;
+    }
+    .main-image {
+        max-height: 45vh; /* Ajuste para mobile também */
+    }
+    button {
+        padding: 12px 25px;
+        font-size: 1em;
+    }
+}
